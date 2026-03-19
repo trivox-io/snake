@@ -1,0 +1,69 @@
+game:
+  id: snake
+
+project:
+  root: ${settings_dir}/..
+  assets_root: ${project_root}/assets
+
+scene:
+  initial_scene: menu
+  scene_registry:
+    discover_packages:
+      - snake.scenes
+      - mini_arcade_core.scenes
+
+engine_config:
+  fps: 60
+  virtual_resolution: [960, 540]
+  enable_profiler: false
+  postfx:
+    enabled: false
+    active: []
+
+backend:
+  provider: pygame
+  window:
+    width: 960
+    height: 540
+    title: Snake
+    resizable: true
+  renderer:
+    background_color: [18, 18, 24]
+  audio:
+    enable: false
+
+gameplay:
+  difficulty:
+    default: normal
+  debug_overlay:
+    enabled: true
+    title: Snake Debug
+    sections: [timing, render, viewport, effects, stack, scene]
+  scenes:
+    menu:
+      escape:
+        command: quit
+    pause:
+      escape:
+        command: remove_scene
+  controls:
+    play:
+      bindings:
+        move_up:
+          type: digital
+          keys: [UP, W]
+        move_down:
+          type: digital
+          keys: [DOWN, S]
+        move_left:
+          type: digital
+          keys: [LEFT, A]
+        move_right:
+          type: digital
+          keys: [RIGHT, D]
+        restart:
+          type: digital
+          keys: [ENTER, SPACE]
+        pause:
+          type: digital
+          keys: [ESCAPE]
